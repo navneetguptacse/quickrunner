@@ -2,6 +2,10 @@
 
 All notable changes to the "Quick Runner" extension will be documented in this file.
 
+## [0.12.5]
+
+- Updated the extension and website logo.
+
 ## [0.12.4]
 
 - Updated configuration and settings namespace from `quick-runner.*` to `quickrunner.*`.
