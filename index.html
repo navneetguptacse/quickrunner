@@ -6,46 +6,48 @@
         <link rel="icon" type="image/png" href="images/logo.png" />
         <title>Quick Runner — Run any code in VS Code</title>
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pinyon+Script&family=Roboto+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
         />
         <style>
             :root {
-                --blue: #3178c6;
-                --blue-d: #235a97;
-                --bg: #fff;
-                --soft: #eef4fb;
-                --ink: #0f2744;
-                --mut: #5b6f87;
-                --line: #d9e5f3;
+                --accent: #955b00;
+                --accent-hover: #c77c00;
+                --brand: #df8d00;
+                --on-brand: #241500;
+                --bg: #fffcf7;
+                --soft: #fff2dc;
+                --ink: #30210f;
+                --mut: #705d46;
+                --line: #ead9bf;
                 --card: #fff;
-                --code: #0f2744;
-                --codeink: #dbe9fb;
+                --code: #30210f;
+                --codeink: #ffeed3;
                 box-sizing: border-box;
                 padding-top: env(safe-area-inset-top, 0px);
                 padding-bottom: env(safe-area-inset-bottom, 0px);
             }
             @media (prefers-color-scheme: dark) {
                 :root:not([data-theme="light"]) {
-                    --bg: #0a1626;
-                    --soft: #0e1f36;
-                    --ink: #eaf2fc;
-                    --mut: #98acc4;
-                    --line: #1d3452;
-                    --card: #102440;
-                    --code: #06101e;
-                    --blue: #4a90e2;
+                    --bg: #19130d;
+                    --soft: #251b10;
+                    --ink: #fff1de;
+                    --mut: #cbb89e;
+                    --line: #4a3520;
+                    --card: #302215;
+                    --code: #110c08;
+                    --accent: #ffbc4a;
                 }
             }
             :root[data-theme="dark"] {
-                --bg: #0a1626;
-                --soft: #0e1f36;
-                --ink: #eaf2fc;
-                --mut: #98acc4;
-                --line: #1d3452;
-                --card: #102440;
-                --code: #06101e;
-                --blue: #4a90e2;
+                --bg: #19130d;
+                --soft: #251b10;
+                --ink: #fff1de;
+                --mut: #cbb89e;
+                --line: #4a3520;
+                --card: #302215;
+                --code: #110c08;
+                --accent: #ffbc4a;
             }
             * {
                 box-sizing: border-box;
@@ -67,6 +69,9 @@
                 color: inherit;
                 text-decoration: none;
             }
+            code {
+                font-family: "Roboto Mono", monospace;
+            }
             .wrap {
                 max-width: 1040px;
                 margin: 0 auto;
@@ -75,7 +80,7 @@
             .script {
                 font-family: "Pinyon Script", cursive;
                 font-weight: 400;
-                color: var(--blue);
+                color: var(--accent);
             }
             nav {
                 display: flex;
@@ -101,7 +106,7 @@
                 color: var(--mut);
             }
             nav .links a:hover {
-                color: var(--blue);
+                color: var(--accent);
             }
             .hero {
                 text-align: center;
@@ -115,7 +120,7 @@
                 height: 420px;
                 background: radial-gradient(
                     ellipse at 50% 0,
-                    color-mix(in srgb, var(--blue) 22%, transparent),
+                    color-mix(in srgb, var(--accent) 22%, transparent),
                     transparent 70%
                 );
                 z-index: -1;
@@ -145,7 +150,7 @@
             }
             h1 em {
                 font-style: normal;
-                color: var(--blue);
+                color: var(--accent);
             }
             .lead {
                 max-width: 560px;
@@ -163,19 +168,21 @@
                 padding: 13px 24px;
                 border-radius: 12px;
                 font-weight: 600;
-                border: 1px solid var(--blue);
-                transition: 0.2s;
+                border: 1px solid var(--accent);
+                transition:
+                    background-color 0.2s,
+                    transform 0.2s;
             }
             .btn.p {
-                background: var(--blue);
-                color: #fff;
+                background: var(--brand);
+                color: var(--on-brand);
             }
             .btn.p:hover {
-                background: var(--blue-d);
+                background: var(--accent-hover);
                 transform: translateY(-2px);
             }
             .btn.s {
-                color: var(--blue);
+                color: var(--accent);
             }
             .btn.s:hover {
                 background: var(--soft);
@@ -187,7 +194,7 @@
             }
             kbd {
                 font:
-                    500 13px "JetBrains Mono",
+                    500 13px "Roboto Mono",
                     monospace;
                 background: var(--card);
                 border: 1px solid var(--line);
@@ -198,12 +205,12 @@
             }
             .marq {
                 overflow: hidden;
-                background: var(--blue);
-                color: #fff;
+                background: var(--brand);
+                color: var(--on-brand);
                 padding: 14px 0;
                 white-space: nowrap;
                 font:
-                    500 14px "JetBrains Mono",
+                    500 14px "Roboto Mono",
                     monospace;
             }
             .marq div {
@@ -246,23 +253,26 @@
                 border: 1px solid var(--line);
                 border-radius: 18px;
                 padding: 24px;
-                transition: 0.25s;
+                transition:
+                    transform 0.25s,
+                    border-color 0.25s,
+                    box-shadow 0.25s;
             }
             .card:hover {
                 transform: translateY(-4px);
-                border-color: var(--blue);
-                box-shadow: 0 16px 36px -18px var(--blue);
+                border-color: var(--accent);
+                box-shadow: 0 16px 36px -18px var(--accent);
             }
             .ico {
                 width: 42px;
                 height: 42px;
                 border-radius: 12px;
                 background: var(--soft);
-                color: var(--blue);
+                color: var(--accent);
                 display: grid;
                 place-items: center;
                 font:
-                    600 18px "JetBrains Mono",
+                    600 18px "Roboto Mono",
                     monospace;
                 margin-bottom: 14px;
             }
@@ -330,22 +340,22 @@
                 border-radius: 18px;
                 padding: 22px;
                 font:
-                    400 13px/1.7 "JetBrains Mono",
+                    400 13px/1.7 "Roboto Mono",
                     monospace;
                 overflow-x: auto;
                 box-shadow: 0 24px 50px -24px #000;
             }
             .code i {
                 font-style: normal;
-                color: #7fb4ee;
+                color: #ffc66e;
             }
             .code u {
                 text-decoration: none;
-                color: #a8d8a0;
+                color: #d9d39c;
             }
             .code s {
                 text-decoration: none;
-                color: #7d93ad;
+                color: #b7a58f;
             }
             .dots {
                 display: flex;
@@ -356,7 +366,7 @@
                 width: 10px;
                 height: 10px;
                 border-radius: 50%;
-                background: #3b5272;
+                background: #796047;
             }
             .final {
                 text-align: center;
@@ -375,30 +385,38 @@
                 text-align: center;
             }
             footer a {
-                color: var(--blue);
+                color: var(--accent);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                .logo,
+                .marq div {
+                    animation: none;
+                }
+                .btn,
+                .card {
+                    transition: none;
+                }
+                .btn.p:hover,
+                .card:hover {
+                    transform: none;
+                }
             }
         </style>
     </head>
     <body>
         <div class="wrap">
             <nav>
-                <a class="brand" href="#"
-                    ><img
-                        src="images/logo.png"
-                        alt="Quick Runner logo"
-                    />Quick Runner</a
-                >
+                <a class="brand" href="#"><img src="images/logo.png" alt="Quick Runner logo" />Quick Runner</a>
                 <div class="links">
                     <a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#config">Config</a
                     ><a href="https://github.com/navneetguptacse/quickrunner">GitHub</a>
                 </div>
             </nav>
             <header class="hero">
-                <img
-                    class="logo"
-                    src="images/logo.png"
-                    alt="Quick Runner"
-                />
+                <img class="logo" src="images/logo.png" alt="Quick Runner" />
                 <span class="script">Write it, run it,</span>
                 <h1>All-in-one <em>code runner</em><br />for VS Code.</h1>
                 <p class="lead">
@@ -476,7 +494,7 @@
             <div class="wrap split">
                 <div>
                     <span class="script" style="font-size: 34px">Make it yours</span>
-                    <h2>Configure in <code style="color: var(--blue)">settings.json</code></h2>
+                    <h2>Configure in <code style="color: var(--accent)">settings.json</code></h2>
                     <p>
                         Everything lives under the <code>quickrunner.*</code> namespace. Map any language to any
                         compiler or runtime, set your working directory, and control output behaviour.
